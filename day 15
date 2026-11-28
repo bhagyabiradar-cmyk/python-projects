@@ -1,0 +1,39 @@
+print("STUDENT MARKS ANALYZER")
+
+# Student details
+name = input("Enter student name: ")
+
+# Store marks
+marks = [85, 90, 75, 88, 92]
+
+# Display marks
+print("\nStudent Name:", name)
+print("Marks:", marks)
+
+# Calculate total
+total = 0
+
+for mark in marks:
+    total = total + mark
+
+print("Total Marks:", total)
+
+# Calculate average
+average = total / len(marks)
+
+print("Average Marks:", average)
+
+# Find highest and lowest marks
+highest = max(marks)
+lowest = min(marks)
+
+print("Highest Marks:", highest)
+print("Lowest Marks:", lowest)
+
+# Find result
+if average >= 35:
+    print("Result: PASS")
+else:
+    print("Result: FAIL")
+
+print("Analysis Completed!")
