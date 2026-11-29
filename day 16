@@ -1,0 +1,33 @@
+print("EMPLOYEE SALARY ANALYZER")
+
+employees = ["Rahul", "Priya", "Amit", "Sneha"]
+salaries = [25000, 35000, 20000, 40000]
+
+def calculate_average(salaries):
+    total = 0
+
+    for salary in salaries:
+        total = total + salary
+
+    average = total / len(salaries)
+    return average
+
+
+def check_salary(salary):
+    if salary >= 30000:
+        return "Good Salary"
+    else:
+        return "Low Salary"
+
+
+average = calculate_average(salaries)
+
+print("\nEmployee Details")
+
+for i in range(len(employees)):
+    print("Name:", employees[i])
+    print("Salary:", salaries[i])
+    print("Status:", check_salary(salaries[i]))
+    print("----------------")
+
+print("Average Salary:", average)
