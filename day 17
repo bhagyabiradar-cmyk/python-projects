@@ -1,0 +1,24 @@
+students = ["Rahul", "Priya", "Anu", "Kiran"]
+
+attendance = {}
+
+for name in students:
+    status = input(f"Is {name} present? (yes/no): ")
+    attendance[name] = status
+
+print("\n--- Attendance Report ---")
+
+for name, status in attendance.items():
+    print(name, ":", status)
+
+present_count = 0
+absent_count = 0
+
+for status in attendance.values():
+    if status == "yes":
+        present_count += 1
+    else:
+        absent_count += 1
+
+print("\nTotal Present:", present_count)
+print("Total Absent:", absent_count)
