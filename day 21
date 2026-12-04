@@ -1,0 +1,43 @@
+# Day 21 - Student Marks Management System
+
+students = {
+    "Bhagya": 85,
+    "Rahul": 75,
+    "Priya": 92,
+    "Arun": 65,
+    "Sneha": 88
+}
+
+print("STUDENT MARKS REPORT")
+print("--------------------")
+
+for name, marks in students.items():
+
+    if marks >= 90:
+        grade = "A+"
+    elif marks >= 80:
+        grade = "A"
+    elif marks >= 70:
+        grade = "B"
+    elif marks >= 60:
+        grade = "C"
+    else:
+        grade = "Fail"
+
+    print(name, ":", marks, "Grade:", grade)
+
+# Calculate average marks
+
+total = sum(students.values())
+average = total / len(students)
+
+print("--------------------")
+print("Total Marks:", total)
+print("Average Marks:", average)
+
+# Find topper
+
+topper = max(students, key=students.get)
+
+print("Topper:", topper)
+print("Highest Marks:", students[topper])
