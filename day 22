@@ -1,0 +1,29 @@
+import math
+import random
+import datetime
+
+name = input("Enter student name: ")
+
+marks = [85, 90, 78, 92, 88]
+
+average = sum(marks) / len(marks)
+
+print("\n----- STUDENT REPORT -----")
+
+print("Student:", name)
+
+print("Marks:", marks)
+
+print("Average:", average)
+
+print("Rounded Average:", math.ceil(average))
+
+print("Lucky Number:", random.randint(1, 100))
+
+print("Report Date:", datetime.date.today())
+
+if average >= 85:
+    print("Performance: Excellent")
+
+else:
+    print("Performance: Good")
