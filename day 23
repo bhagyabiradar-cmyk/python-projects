@@ -1,0 +1,27 @@
+def calculate_total(marks: list[int]) -> int:
+    """Calculate total marks."""
+    return sum(marks)
+
+
+def calculate_average(marks: list[int]) -> float:
+    """Calculate average marks."""
+    return sum(marks) / len(marks)
+
+
+def check_result(average: float) -> str:
+    """Check whether student passed or failed."""
+    if average >= 35:
+        return "PASS"
+    else:
+        return "FAIL"
+
+
+student_marks = [80, 75, 90, 85, 70]
+
+total = calculate_total(student_marks)
+average = calculate_average(student_marks)
+result = check_result(average)
+
+print("Total Marks:", total)
+print("Average:", average)
+print("Result:", result)
