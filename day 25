@@ -1,0 +1,27 @@
+applications = []
+
+while True:
+    company = input("Enter company name: ")
+    role = input("Enter job role: ")
+    status = input("Enter application status: ")
+
+    application = {
+        "company": company,
+        "role": role,
+        "status": status
+    }
+
+    applications.append(application)
+
+    choice = input("Add another application? (yes/no): ")
+
+    if choice.lower() != "yes":
+        break
+
+print("\n------ JOB APPLICATION REPORT ------")
+
+for app in applications:
+    print("Company:", app["company"])
+    print("Role:", app["role"])
+    print("Status:", app["status"])
+    print("----------------------")
