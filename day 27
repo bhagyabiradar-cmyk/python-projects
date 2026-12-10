@@ -1,0 +1,41 @@
+import csv
+
+students = [
+    ["Rahul", 85],
+    ["Priya", 90],
+    ["Amit", 75],
+    ["Sneha", 95]
+]
+
+# Create CSV file
+with open("students.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+
+    writer.writerow(["Name", "Marks"])
+
+    writer.writerows(students)
+
+print("Student data saved successfully!")
+
+# Read CSV file
+with open("students.csv", "r") as file:
+    reader = csv.reader(file)
+
+    next(reader)
+
+    total = 0
+    count = 0
+
+    for row in reader:
+        name = row[0]
+        marks = int(row[1])
+
+        print(name, ":", marks)
+
+        total = total + marks
+        count = count + 1
+
+    average = total / count
+
+    print("Total Marks:", total)
+    print("Average Marks:", average)
