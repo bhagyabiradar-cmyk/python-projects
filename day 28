@@ -1,0 +1,33 @@
+class BankAccount:
+
+    def __init__(self, name, balance):
+        self.name = name
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+        print("Money deposited successfully!")
+
+    def withdraw(self, amount):
+        if amount <= self.balance:
+            self.balance -= amount
+            print("Withdrawal successful!")
+        else:
+            print("Insufficient balance!")
+
+    def check_balance(self):
+        print("Account Holder:", self.name)
+        print("Available Balance:", self.balance)
+
+
+# Create account
+account1 = BankAccount("Bhagyashree", 5000)
+
+# Perform operations
+account1.check_balance()
+
+account1.deposit(2000)
+
+account1.withdraw(1000)
+
+account1.check_balance()
