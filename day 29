@@ -1,0 +1,53 @@
+
+# DAY 29: EMPLOYEE PERFORMANCE ANALYZER
+
+employees = [
+    {"name": "Bhagya", "salary": 35000, "performance": 90},
+    {"name": "Anita", "salary": 28000, "performance": 85},
+    {"name": "Rahul", "salary": 42000, "performance": 75},
+    {"name": "Sneha", "salary": 38000, "performance": 95}
+]
+
+# Function to calculate average salary
+def calculate_average_salary(employees):
+    total = sum(employee["salary"] for employee in employees)
+    return total / len(employees)
+
+# Function to find highest-paid employee
+def find_highest_paid(employees):
+    return max(employees, key=lambda employee: employee["salary"])
+
+# Function to filter employees
+def filter_employees(employees, minimum_salary):
+    return [
+        employee for employee in employees
+        if employee["salary"] > minimum_salary
+    ]
+
+# Main program
+try:
+
+    average = calculate_average_salary(employees)
+
+    highest = find_highest_paid(employees)
+
+    selected = filter_employees(employees, 30000)
+
+    print("EMPLOYEE ANALYSIS")
+    print("-" * 30)
+
+    print("Average salary:", round(average, 2))
+
+    print("\nHighest-paid employee:")
+    print("Name:", highest["name"])
+    print("Salary:", highest["salary"])
+
+    print("\nEmployees earning above 30000:")
+
+    for employee in selected:
+        print(employee["name"], "-", employee["salary"])
+
+    print("\nTotal employees:", len(employees))
+
+except (ValueError, ZeroDivisionError) as error:
+    print("Error:", error)
