@@ -1,0 +1,34 @@
+import pandas as pd
+
+# Sales data
+data = {
+    "Product": ["Laptop", "Mobile", "Tablet", "Laptop", "Mobile"],
+    "Price": [50000, 20000, 15000, 50000, 20000],
+    "Quantity": [2, 3, 4, 1, 2]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Calculate total sales
+df["Total"] = df["Price"] * df["Quantity"]
+
+# Display sales data
+print("SALES REPORT")
+print(df)
+
+# Total revenue
+print("\nTotal Revenue:", df["Total"].sum())
+
+# Average sales
+print("Average Sales:", df["Total"].mean())
+
+# Highest sale
+print("Highest Sale:", df["Total"].max())
+
+# Lowest sale
+print("Lowest Sale:", df["Total"].min())
+
+# Product-wise sales
+print("\nProduct Wise Sales:")
+print(df.groupby("Product")["Total"].sum())
