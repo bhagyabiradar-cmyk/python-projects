@@ -1,0 +1,46 @@
+applications = []
+
+while True:
+
+    print("\n===== JOB APPLICATION TRACKER =====")
+    print("1. Add Job")
+    print("2. View Applications")
+    print("3. Count Applications")
+    print("4. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+
+        company = input("Enter company name: ")
+        role = input("Enter job role: ")
+        status = input("Enter status (Applied/Selected/Rejected): ")
+
+        job = {
+            "Company": company,
+            "Role": role,
+            "Status": status
+        }
+
+        applications.append(job)
+
+        print("Application added successfully!")
+
+    elif choice == "2":
+
+        for job in applications:
+            print("\nCompany:", job["Company"])
+            print("Role:", job["Role"])
+            print("Status:", job["Status"])
+
+    elif choice == "3":
+
+        print("Total Applications:", len(applications))
+
+    elif choice == "4":
+
+        print("Thank you!")
+        break
+
+    else:
+        print("Invalid choice!")
