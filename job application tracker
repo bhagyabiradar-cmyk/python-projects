@@ -1,0 +1,54 @@
+import csv
+import os
+
+filename = "job_applications.csv"
+
+def add_application():
+    company = input("Enter company name: ")
+    role = input("Enter job role: ")
+    status = input("Enter application status: ")
+
+    file_exists = os.path.exists(filename)
+
+    with open(filename, "a", newline="") as file:
+        writer = csv.writer(file)
+
+        if not file_exists:
+            writer.writerow(["Company", "Role", "Status"])
+
+        writer.writerow([company, role, status])
+
+    print("Application added successfully!")
+
+
+def view_applications():
+    if not os.path.exists(filename):
+        print("No applications found.")
+        return
+
+    with open(filename, "r") as file:
+        reader = csv.reader(file)
+
+        for row in reader:
+            print(row)
+
+
+while True:
+    print("\n1. Add Application")
+    print("2. View Applications")
+    print("3. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        add_application()
+
+    elif choice == "2":
+        view_applications()
+
+    elif choice == "3":
+        print("Thank you!")
+        break
+
+    else:
+        print("Invalid choice!")
