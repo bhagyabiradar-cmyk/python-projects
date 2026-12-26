@@ -1,0 +1,35 @@
+import pandas as pd
+
+# Student dataset
+data = {
+    "Name": ["Asha", "Rahul", "Priya", "Kiran", "Sneha"],
+    "Python": [85, 70, 95, 60, 90],
+    "SQL": [80, 75, 90, 65, 85],
+    "ML": [88, 72, 92, 55, 95]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Display dataset
+print("STUDENT DATA")
+print(df)
+
+# Calculate average marks
+df["Average"] = df[["Python", "SQL", "ML"]].mean(axis=1)
+
+# Find highest scorer
+print("\nHighest Scorer:")
+print(df.loc[df["Average"].idxmax()])
+
+# Display students who scored above 80
+print("\nStudents Above 80:")
+print(df[df["Average"] > 80])
+
+# Sort students by average
+print("\nRanking:")
+print(df.sort_values(by="Average", ascending=False))
+
+# Overall class average
+print("\nClass Average:")
+print(df["Average"].mean())
